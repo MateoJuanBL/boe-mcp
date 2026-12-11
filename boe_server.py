@@ -526,8 +526,11 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=8000)
     a = ap.parse_args()
     if a.http:
+        from mcp.server.transport_security import TransportSecuritySettings
         mcp.settings.host = a.host
         mcp.settings.port = a.port
+        # Servidor público: aceptar cualquier dominio (Render, etc.)
+        mcp.settings.transport_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
         mcp.run(transport="streamable-http")
     else:
         mcp.run()
